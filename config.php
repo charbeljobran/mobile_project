@@ -1,4 +1,5 @@
 <?php
+// config.php - configuration and utility functions for the API
 // Included by every API file.
 // Passwords come from secrets.php if it exists, otherwise from Wasmer's secrets.
 if (file_exists(__DIR__ . '/secrets.php')) {
@@ -73,3 +74,5 @@ function requireUser($role = null) {
     if ($role && $user['role'] !== $role) respond(['error' => 'Not allowed'], 403);
     return $user;
 }
+
+git push --set-upstream origin main
