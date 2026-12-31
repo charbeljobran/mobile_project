@@ -34,9 +34,11 @@ curl_setopt_array($ch, [
         'textContent' => "Your code is $code",
     ]),
 ]);
-curl_exec($ch);
+$reply = curl_exec($ch);
 if (curl_getinfo($ch, CURLINFO_HTTP_CODE) !== 201) {
-    respond(['error' => 'Could not send the email, try again'], 502);
+    // details is temporary, to see why it failed
+    respond(['error' => 'Could not send the email, try again',
+        'details' => $reply ?: curl_error($ch)], 502);
 }
 
 respond(['message' => 'Check your email for the code']);
