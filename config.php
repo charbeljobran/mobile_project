@@ -5,14 +5,23 @@ if (file_exists(__DIR__ . '/secrets.php')) {
     require __DIR__ . '/secrets.php';
 } else {
     // Wasmer fills in the DB_ values itself when you add its MySQL database.
-    foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'BREVO_KEY', 'SENDER_EMAIL'] as $name) {
+    foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'SENDER_EMAIL'] as $name) {
         define($name, getenv($name));
     }
+    // Accept either spelling of the key's name
+    define('BREVO_KEY', getenv('BREVO_KEY') ?: getenv('Brevo_key'));
     define('DB_USER', getenv('DB_USERNAME'));
     define('DB_PASS', getenv('DB_PASSWORD'));
 }
 date_default_timezone_set('Asia/Beirut');
 header('Content-Type: application/json');
+
+// Lets the app running in Chrome call this API.
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Headers: Content-Type, X-Token');
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+// Chrome first sends an OPTIONS request to ask permission
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') exit;
 
 // Send a JSON answer and stop.
 function respond($data, $status = 200) {
