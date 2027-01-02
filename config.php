@@ -32,7 +32,8 @@ function respond($data, $status = 200) {
 
 set_exception_handler(function ($e) {
     error_log($e->getMessage());
-    respond(['error' => 'Server error'], 500);
+    // TEMPORARY: shows the real error, remove after fixing
+    respond(['error' => 'Server error: ' . $e->getMessage()], 500);
 });
 
 // Connect to MySQL. SSL is used only if a ca.pem file is there.
